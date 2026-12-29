@@ -1,16 +1,46 @@
 # fewer-and-faster
 
-My agent skill for performance work in any repository, after John Nunemaker's [Fewer and Faster](https://www.johnnunemaker.com/fewer-and-faster/): measure how often work runs and how long it takes, do the costly work fewer times, make the rest faster, keep measuring.
+`fewer-and-faster` is a performance skill for coding agents. It helps you find repeated work, measure what makes you wait, and check whether a fix helped.
 
-- **Use it:** agents load it by themselves when something is slow, when you ask to profile, add counts or timings, check whether a change made something slower, or set a time budget. Type `/skill:fewer-and-faster` to load it by hand.
-- **Where it lives:** the repository is `~/projects/agent-skills/fewer-and-faster`. The installed path `~/.agents/skills/fewer-and-faster` links to [skills/fewer-and-faster](skills/fewer-and-faster), not the repository root.
+Suppose a page fetches 100 orders in one query, then looks up the customer separately for each order. Faster queries still leave you with 101 calls. The agent checks whether it can fetch the customers together, then compares the results and times the page again.
 
-The installed folder contains [SKILL.md](skills/fewer-and-faster/SKILL.md), [causes and checks by area](skills/fewer-and-faster/references/areas.md), [safety traps](skills/fewer-and-faster/references/traps.md) and the [MIT license](LICENSE). See [CHANGELOG.md](CHANGELOG.md) for changes and test results.
+## Install
 
-## Changing it
+Run the [Skills CLI](https://skills.sh/docs/cli) in your project:
 
-- Every sentence of SKILL.md and its references is loaded by agents in other projects: keep it neutral about language, stack and operating system, state a rule once, and give the description's characters and the body's words before and after a change.
-- The description stays at most 1,024 characters (Agent Skills specification). Before changing it, rerun the trigger scenarios `ff-*` of `~/.pi/agent/rsi/orchestration-bench/scenarios/training/` on a candidate made with `candidate --skills-overlay <dir>`, and record the load rates in CHANGELOG.md. Paid runs need the owner's go-ahead with a cost estimate.
-- Measure a change to the body with rsi's subagent-bench and `--skills-after` on `perf-profiler-orders-n1`, `worker-tests-fixture-reuse` and `worker-incremental-build`; their rewards saturate, so compare time, tokens and cost.
-- The installed folder runs live. Develop in a copy or a Git worktree outside the skills search path. Pass that copy's `skills/` directory to the overlay options above. Bring the change here once its checks pass. Commit when a change passes its check; never push without the owner's approval.
-- No AGENTS.md here: an agent that reads this skill would get it injected into its session.
+```sh
+npx skills add edxeth/fewer-and-faster-skill
+```
+
+For a manual install, copy the [whole skill folder](skills/fewer-and-faster) into your agent's skills directory. Keep the `references` folder with `SKILL.md`.
+
+## Use it
+
+Tell the agent what you wait for and what you want it to do. Here are examples for each mode:
+
+| Task | Example request |
+| --- | --- |
+| Diagnose | "Why does the pre-push check take six minutes? Report the cause without changing anything." |
+| Measure | "Add a query count and database time to each request log. Check that concurrent requests get separate counts." |
+| Budget | "How long does our test job normally take? Propose a time limit that accounts for variation between runs." |
+| Optimize | "Speed up the orders page. Keep the same results and show me the query counts and timings before and after." |
+
+In Pi, you can invoke the skill directly:
+
+```text
+/skill:fewer-and-faster Why does saving one file rebuild the whole project?
+```
+
+## Read the results
+
+The agent separates total work from elapsed time. If two jobs start together and take 60 and 58 seconds, you wait 60 seconds. Cutting 20 seconds from the first job saves only two seconds of waiting if the second job stays unchanged.
+
+For a speed comparison, the agent alternates runs of both versions under comparable conditions. It reports the sample size, the spread, and how to repeat the measurement. If the difference falls within normal variation, the result is inconclusive.
+
+If you ask only for a diagnosis, the agent leaves your code alone. For a fix, it checks that the behavior you rely on still holds. The agent needs your approval before it adds a check that blocks builds or requests.
+
+## Method and license
+
+The [skill instructions](skills/fewer-and-faster/SKILL.md) follow John Nunemaker's [Fewer and Faster](https://www.johnnunemaker.com/fewer-and-faster/). The references cover [common causes of slowdowns](skills/fewer-and-faster/references/areas.md) and [changes that can break behavior even when tests pass](skills/fewer-and-faster/references/traps.md).
+
+[MIT license](LICENSE) · [Changelog](CHANGELOG.md)
