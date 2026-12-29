@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Moved the installable skill and its references under `skills/fewer-and-faster/` with a copy of the license. The skill instructions and discovery description are unchanged.
+
 ## 0.1.0 (2026-12-16)
 
 First release.
