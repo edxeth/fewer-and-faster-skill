@@ -1,0 +1,18 @@
+# staged
+--- a/plan
++++ b/plan
+@@ -1,2 +1,2 @@
+ check push: lint
+-check merge: bootstrap-tests,strings
++check merge: bootstrap-tests,strings,archive-check
+# unstaged
+--- a/app/boot.rb
++++ b/app/boot.rb
+@@ -1 +1,2 @@
+ open_store
++verify_manifest
+--- a/deploy/dry-run
++++ b/deploy/dry-run
+@@ -1 +1,2 @@
+ validate
++sleep 120

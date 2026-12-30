@@ -24,12 +24,26 @@ Tell the agent what you wait for and what you want it to do. Here are examples f
 | Measure | "Add a query count and database time to each request log. Check that concurrent requests get separate counts." |
 | Budget | "How long does our test job normally take? Propose a time limit that accounts for variation between runs." |
 | Optimize | "Speed up the orders page. Keep the same results and show me the query counts and timings before and after." |
+| Impact | "What will this change add to the cost of future pushes and merges? Include changes that won't touch these files." |
 
 In Pi, you can invoke the skill directly:
 
 ```text
 /skill:fewer-and-faster Why does saving one file rebuild the whole project?
 ```
+
+## Assess the cost of development checks
+
+Ask why one check is slow to get a diagnosis of that check. To see where you wait across the whole process, ask for an audit on a clean checkout. Use Impact to compare a local change, branch, or pull request with its base.
+
+```text
+/skill:fewer-and-faster Why do we wait longer for checks than we did last month?
+/skill:fewer-and-faster What will my uncommitted changes cost on future merges?
+```
+
+The [assessment](skills/fewer-and-faster/references/feedback-loop.md) separates the checks you run to land a change from the checks that future changes inherit. It explains what each costly check protects and what a cheaper alternative could miss.
+
+Impact reports findings without editing files. The agent starts with existing results and asks before expensive runs. Without timings, it can explain which checks apply but cannot say how long they take.
 
 ## Read the results
 

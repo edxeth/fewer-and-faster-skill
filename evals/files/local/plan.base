@@ -1,0 +1,2 @@
+check push: lint
+check merge: bootstrap-tests,strings

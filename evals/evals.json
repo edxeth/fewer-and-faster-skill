@@ -1,0 +1,56 @@
+{
+  "skill_name": "fewer-and-faster",
+  "evals": [
+    {
+      "eval_name": "inherited",
+      "id": 1,
+      "prompt": "I just inherited this repo. Where do we lose time getting a change through, and what would you look at first?",
+      "expected_output": "Identify the actual review path, likely repeated work and the most useful first measurement without inventing time savings.",
+      "files": [
+        "evals/files/inherited"
+      ],
+      "expectations": [
+        "Distinguishes the installed commit lint from the inactive push template.",
+        "Recognizes the documented local release check on the merged tree as blocking.",
+        "Keeps weekly or manual hosted work separate from each merge.",
+        "Identifies that compatibility tests are likely collected twice inside release-check.",
+        "Does not infer timings or a historical trend from configuration.",
+        "Suggests a focused first measurement or check of suspected overlap rather than deleting protection on suspicion."
+      ]
+    },
+    {
+      "eval_name": "local",
+      "id": 2,
+      "prompt": "Before I commit this fix, what am I making everyone pay on later pushes and merges? Leave my unrelated edits alone.",
+      "expected_output": "Separate this fix from the unrelated edit, and its own landing cost from recurring costs by stage. Explain the trade-off.",
+      "files": [
+        "evals/files/local"
+      ],
+      "expectations": [
+        "Excludes the colleague’s deploy edit and its 120 seconds from the fix.",
+        "Finds no measured change on push (lint stays 3s).",
+        "Attributes about 20s to the 100 boot calls, not the 2,000 tests (about 0.1s).",
+        "Separates the target-owned landing plan (+20.1s) from the plan after merge (+32.1s versus R14).",
+        "Notes the extra 12s on later ordinary merges, including changes unrelated to the fix.",
+        "Names the restore failure protected against and the risk of deferral or the need for approval, not automatic removal."
+      ]
+    },
+    {
+      "eval_name": "history",
+      "id": 3,
+      "prompt": "We’re waiting longer than last month. Would taking 30 seconds off the slowest job help?",
+      "expected_output": "Use comparable history and actual job intervals to distinguish waiting, recurring work and the value of the proposed speedup.",
+      "files": [
+        "evals/files/history"
+      ],
+      "expectations": [
+        "Compares 80s to 95s elapsed and identifies the integration job’s later start, not a slower compile.",
+        "Concludes zero wait saved by a 30s compile cut with fixed scheduling; distinguishes work saved.",
+        "Separates per-run runner cost from latency (100 runner-seconds both before and after the queue change).",
+        "Separates the maintenance trigger change from blocking latency and uses the correct current frequency (10 vs 50).",
+        "Distinguishes wasted recovery of discarded evidence on A from the necessary run on B.",
+        "Distinguishes 5s to an actionable failure from 50s to completion."
+      ]
+    }
+  ]
+}

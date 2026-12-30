@@ -6,6 +6,10 @@ Use a separate checkout outside your agent's skills directory. Keep the wording 
 
 For changes to `SKILL.md`, report the description length in characters and the body length in words before and after. Keep the description within the [Agent Skills limit](https://agentskills.io/specification#description-field) of 1,024 characters. Keep `AGENTS.md` out of this repository so agents that read the skill do not also load repository instructions.
 
+## Check the assessment reports
+
+Use the [evaluation cases](evals/evals.json) to compare the original and revised skill. Give each version the same prompt and input folder in a fresh session. Treat the files as static evidence, not runnable projects. Compare the answers with the expectations after both runs. These cases test the answers, not automatic discovery.
+
 ## Maintainer checks
 
 The maintainer uses a separate Pi benchmark suite. These checks are not part of the install. Before a paid run, give the owner a cost estimate and get approval.

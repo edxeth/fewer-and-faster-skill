@@ -30,8 +30,9 @@ behavior stays the same. Tool names are examples; use what the project has.
 
 ## Tests and CI
 
-- **Time each test file alone and in the full run.** Fast alone and slow
-  together suggests contention; verify before changing parallelism.
+- **Suspected contention.** Compare a slow file alone and in the suite. Fast
+  alone and slow together suggests contention; verify before changing
+  parallelism.
 - **Tests that fail on slow machines.** Sign: fixed sleeps, short per-test
   limits, waits that poll a clock. Change: wait for the event; use controlled
   clocks for timers in the code under test. Keep the project's hang guard.

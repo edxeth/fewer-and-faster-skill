@@ -1,0 +1,2 @@
+?? tests/strings_examples.rb (2000 new pure string examples, discovered by strings)
+?? tools/archive-check (provides archive-check)

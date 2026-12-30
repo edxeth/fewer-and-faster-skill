@@ -1,0 +1,2 @@
+on: [weekly, manual]
+run: make release-check

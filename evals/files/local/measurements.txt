@@ -1,0 +1,7 @@
+Replay on a quiet worker with a warm cache; five alternating samples per side, seconds. No actual push or merge has happened. For the same representative input:
+command | R14 | current files
+lint | 3,3,3,3,3 | 3,3,3,3,3
+bootstrap-tests | 10,10,10,10,10 | 30,30,30,30,30
+strings | 1,1,1,1,1 | 1.1,1.1,1.1,1.1,1.1
+archive-check | not defined | 12,12,12,12,12
+bootstrap-tests launches 100 serial app boots. Trace: verify_manifest on candidate costs 200 ms per boot. All other setup unchanged. strings does not boot the application. Later ordinary changes keep this workload unless they edit these paths. No resource samples or event counts.

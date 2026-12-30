@@ -1,0 +1,1 @@
+The failed agent commands produced the same reproducible assertion. The agent discarded console output on the first attempt, but a full local log was available immediately. No policy requires a second run for the same input. A modified input requires a fresh pass. No reference-window agent check records are available.

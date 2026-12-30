@@ -1,6 +1,6 @@
 ---
 name: fewer-and-faster
-description: 'Measure-first performance work (count and time the work, do costly parts fewer times, make the rest faster, re-measure). Use when anything is slow or should be faster or cheaper: slow pages, endpoints, queries or N+1, jobs, test suites, CI or pre-push checks, builds that redo work, startup; tests that time out under load; profiling or benchmarking; adding counts or timings to requests, queries, jobs, tests or builds; checking whether a change made something slower; setting a latency or CI time budget. Not for incidental speedups during unrelated work.'
+description: 'Measure performance before optimizing. Use when anything is slow or should be faster or cheaper, including pages, endpoints, queries, N+1 calls, jobs, test suites, CI, pre-push checks, builds and startup. Use for profiling, benchmarking, adding counts or timings, investigating regressions or timeouts under load, and setting latency or CI time budgets. Also use to audit the development feedback loop or assess how a local change or PR affects future commit, push, merge or CI costs. On unrelated work, briefly flag obvious recurring check costs without loading the skill or starting an audit.'
 ---
 
 # Fewer and Faster
@@ -20,6 +20,12 @@ work fewer times, make what remains faster, and keep measuring
   then propose the threshold. A check that fails builds or requests is project
   policy: add it only with the owner's agreement.
 - **Optimize** (make it faster or cheaper): the loop below.
+- **Impact** (what a change adds or saves on future checks): report only.
+
+To find why one check, suite or build is slow, use the loop below.
+For Impact or an audit of check costs across stages or over time, follow
+`references/feedback-loop.md` instead of the loop and report below.
+The measuring and safety rules still apply. Keep required tests.
 
 ## The loop
 
@@ -45,6 +51,10 @@ work fewer times, make what remains faster, and keep measuring
 
 ## Measuring
 
+- Bound the investigation. Before a costly replay or stress test, check
+  the time left, limit load and repetitions, and reserve time for cleanup.
+  Stop once the evidence answers the question. If the next run won't fit,
+  report the gap rather than starting it.
 - For "fewer", prefer exact counts on fixed inputs (statements per request,
   compiler calls per build) to timings.
 - To compare timings, alternate old and new in the same session over several

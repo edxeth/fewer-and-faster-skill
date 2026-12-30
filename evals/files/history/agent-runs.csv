@@ -1,0 +1,4 @@
+window,change,input,reason,result,first_actionable_s,finish_s
+current,fix1,A,first,failed,5,50
+current,fix1,A,recover-lost-output,failed,5,50
+current,fix1,B,changed-code-after-fix,passed,,50
