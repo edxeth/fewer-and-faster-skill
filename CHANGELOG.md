@@ -2,9 +2,15 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
+### New Features
+
+- [Development check assessments](https://github.com/edxeth/fewer-and-faster-skill/blob/v0.2.0/README.md#assess-the-cost-of-development-checks) show what a change adds to future commits, pushes, merges and CI runs, separate from the cost of landing it. You can also audit a repository's existing checks or compare them with an earlier period.
+
 ### Added
 
-- Use [Impact](README.md#assess-the-cost-of-development-checks) to estimate what a change adds to future checks. The report separates recurring costs from the cost of landing the change.
+- Use [Impact](https://github.com/edxeth/fewer-and-faster-skill/blob/v0.2.0/README.md#assess-the-cost-of-development-checks) to estimate what a change adds to future checks. The report separates recurring costs from the cost of landing the change.
 - Ask for a diagnosis of a repository's existing checks or compare them with a previous period. The agent reports what the records establish and which measurements are missing.
 
 ### Changed
@@ -12,6 +18,7 @@
 - Keep profiling a single slow check separate from auditing the cost of checks across stages.
 - Compare individual files with the full suite when investigating contention instead of timing every test file by default.
 - Limit measurement time and load. Leave time to clean up and report any gaps.
+- During unrelated work, agents may briefly point out an obvious recurring check cost without starting an audit.
 
 ### Discovery checks
 
